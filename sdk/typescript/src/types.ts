@@ -9,7 +9,7 @@ export interface UnameResolverConfig {
   nearRpcUrl?: string;
   /** UNAME registry contract account ID on NEAR */
   contractId?: string;
-  /** Network environment (mainnet or testnet). Defaults to mainnet */
+  /** Network environment (mainnet or testnet). Defaults to testnet */
   network?: NetworkEnvironment;
   /** HTTP request timeout in milliseconds. Defaults to 5000 */
   timeoutMs?: number;

@@ -192,7 +192,7 @@ function SunsetBarContent() {
             <Bar role='note' style={{ backgroundColor: '#f0fdf4', borderColor: '#bbf7d0' }}>
                 <span style={{ fontSize: '20px', marginRight: '6px' }}>🌐</span>
                 <p className='bar-text' style={{ color: '#166534' }}>
-                    <strong>Universal Name (.uni) Enabled:</strong> Send NEAR & tokens directly to .uni domains powered by uname-registry.near.
+                    <strong>Universal Name (.uni) Enabled:</strong> Send NEAR & tokens directly to .uni domains powered by unam-registry.testnet.
                 </p>
                 <a
                     className='bar-cta'

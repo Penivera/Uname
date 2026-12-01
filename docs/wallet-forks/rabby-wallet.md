@@ -150,4 +150,4 @@ dist/
 You can also submit this patch as a Pull Request to `rabbyhub/rabby`:
 - Rabby welcomes PRs that add broad ecosystem support.
 - Emphasize the multi-chain nature of `.uni` (resolving across 20+ EVM chains and non-EVM).
-- All resolution has built-in fallbacks to NEAR Mainnet JSON-RPC (`uname-registry.near`), guaranteeing high availability without centralized vendor lock-in.
+- All resolution has built-in fallbacks to NEAR Testnet JSON-RPC (`unam-registry.testnet`), guaranteeing high availability without centralized vendor lock-in.

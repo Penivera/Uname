@@ -1,6 +1,6 @@
 # @uname/resolver-sdk
 
-Official TypeScript/JavaScript SDK for resolving **Universal Name (.uni)** cross-chain domain names across EVM chains (Ethereum, Base, Arbitrum, Polygon, etc.), Solana, Bitcoin, and NEAR (`uname-registry.near`).
+Official TypeScript/JavaScript SDK for resolving **Universal Name (.uni)** cross-chain domain names across EVM chains (Ethereum, Base, Arbitrum, Polygon, etc.), Solana, Bitcoin, and NEAR (`unam-registry.testnet`).
 
 Designed for seamless integration into Web3 wallets (browser extensions, mobile apps, web wallets) and dApps.
 
@@ -56,7 +56,7 @@ console.log(result);
 
 ## Direct On-Chain Decentralized Resolution
 
-The SDK includes automatic failover to decentralized NEAR JSON-RPC (`uname-registry.near`). If the centralized API is ever unreachable, the SDK queries the blockchain contract directly:
+The SDK includes automatic failover to decentralized NEAR JSON-RPC (`unam-registry.testnet`). If the centralized API is ever unreachable, the SDK queries the blockchain contract directly:
 
 ```typescript
 // Explicit on-chain resolution bypassing all HTTP APIs

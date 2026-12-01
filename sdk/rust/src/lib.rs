@@ -61,7 +61,7 @@ pub fn resolve_chain_id(chain: &str) -> String {
         "bsc" | "binance" => "eip155:56".into(),
         "avalanche" | "avax" => "eip155:43114".into(),
         "solana" | "sol" => "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d".into(),
-        "near" => "near:mainnet".into(),
+        "near" => "near:testnet".into(),
         "bitcoin" | "btc" => "bip122:000000000019d6689c085ae165831e93".into(),
         other => other.to_string(),
     }
@@ -130,8 +130,8 @@ impl UnameResolver {
             fallback_url: fallback_url
                 .unwrap_or_else(|| "https://wip-near-615054f501a8.herokuapp.com".into()),
             near_rpc_url: near_rpc_url
-                .unwrap_or_else(|| "https://rpc.mainnet.fastnear.com".into()),
-            contract_id: contract_id.unwrap_or_else(|| "uname-registry.near".into()),
+                .unwrap_or_else(|| "https://test.rpc.fastnear.com".into()),
+            contract_id: contract_id.unwrap_or_else(|| "unam-registry.testnet".into()),
             client: reqwest::Client::builder()
                 .timeout(std::time::Duration::from_secs(5))
                 .build()
@@ -221,10 +221,6 @@ impl UnameResolver {
             (
                 &"https://test.rpc.fastnear.com".to_string(),
                 &"unam-registry.testnet".to_string(),
-            ),
-            (
-                &"https://rpc.mainnet.fastnear.com".to_string(),
-                &"uname-registry.near".to_string(),
             ),
         ];
 

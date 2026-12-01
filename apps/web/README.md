@@ -1,24 +1,24 @@
 # Universal Name Web App & Embeddable Widget
 
-The **Universal Pay Portal** and **Domain Dashboard** for Universal Name (`.uni`), built as an embeddable widget and standalone web portal. It connects to the Universal Name Resolver API (`api.unamereg.xyz`) and reads the registry contract directly from NEAR Mainnet (`uname-registry.near`).
+The **Universal Pay Portal** and **Domain Dashboard** for Universal Name (`.uni`), built as an embeddable widget and standalone web portal. It connects to the Universal Name Resolver API (`http://localhost:8000` by default on testnet, or `https://api.unamereg.xyz`) and reads the registry contract on NEAR Testnet (`unam-registry.testnet`).
 
 ## Key Features
 
 - **Universal Pay Portal:** Send cross-chain payments directly to any `.uni` name. Automatically binds your connected wallet (EVM, NEAR, Solana) as the sender and refund recipient—no manual address typing needed.
 - **Multichain Checkout:** Purchase `.uni` domains directly from any supported chain (Ethereum, Base, Arbitrum, Optimism, Polygon, Solana, NEAR) using connected wallets.
-- **Dynamic Network Adapting:** Automatically adapts between Mainnet (`uname-registry.near`) and Testnet (`unam-registry.testnet`) based on environment configuration.
+- **Dynamic Network Adapting:** Defaults to NEAR Testnet (`unam-registry.testnet`) and adapts based on environment configuration.
 - **Embeddable Modal:** Embed anywhere with a single script tag and `UniversalName.open()`.
 
 ## Settings
 
-The defaults point to production NEAR Mainnet and hosted resolver `https://api.unamereg.xyz`. To customize, create `.env.local` in `apps/web`:
+The defaults point to NEAR Testnet (`unam-registry.testnet`) and local resolver `http://localhost:8000`. To customize, create `.env.local` in `apps/web`:
 
-| Variable | Default (Mainnet) | Testnet Override | Purpose |
+| Variable | Default (Testnet) | Custom / Mainnet Override | Purpose |
 |---|---|---|---|
-| `VITE_API_URL` | `https://api.unamereg.xyz` | `http://localhost:8000` | Universal Name Resolver API |
-| `VITE_CONTRACT_ID` | `uname-registry.near` | `unam-registry.testnet` | Registry smart contract |
-| `VITE_NEAR_NETWORK` | `mainnet` | `testnet` | NEAR network for wallet connections |
-| `VITE_NEAR_RPC_URL` | `https://rpc.mainnet.near.org` | `https://rpc.testnet.near.org` | NEAR RPC endpoint |
+| `VITE_API_URL` | `http://localhost:8000` | `https://api.unamereg.xyz` | Universal Name Resolver API |
+| `VITE_CONTRACT_ID` | `unam-registry.testnet` | `<deployed-contract.near>` | Registry smart contract |
+| `VITE_NEAR_NETWORK` | `testnet` | `mainnet` | NEAR network for wallet connections |
+| `VITE_NEAR_RPC_URL` | `https://rpc.testnet.near.org` | `https://rpc.mainnet.near.org` | NEAR RPC endpoint |
 | `VITE_NAME_SUFFIX` | `.uni` | `.uni` | Universal Name suffix |
 
 Everything here is shipped to the browser, so put no secrets in it.

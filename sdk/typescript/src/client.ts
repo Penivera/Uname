@@ -13,7 +13,6 @@ const DEFAULT_MAINNET_API = "https://api.unamereg.xyz";
 const DEFAULT_TESTNET_API = "https://wip-near-615054f501a8.herokuapp.com";
 const DEFAULT_MAINNET_RPC = "https://rpc.mainnet.fastnear.com";
 const DEFAULT_TESTNET_RPC = "https://test.rpc.fastnear.com";
-const DEFAULT_MAINNET_CONTRACT = "uname-registry.near";
 const DEFAULT_TESTNET_CONTRACT = "unam-registry.testnet";
 
 export class UnameResolver {
@@ -24,13 +23,13 @@ export class UnameResolver {
   readonly timeoutMs: number;
 
   constructor(config: UnameResolverConfig = {}) {
-    const isTestnet = config.network === "testnet";
+    const isMainnet = config.network === "mainnet";
     this.apiUrl = config.apiUrl || DEFAULT_MAINNET_API;
     this.fallbackUrl = config.fallbackUrl || DEFAULT_TESTNET_API;
     this.nearRpcUrl =
-      config.nearRpcUrl || (isTestnet ? DEFAULT_TESTNET_RPC : DEFAULT_MAINNET_RPC);
+      config.nearRpcUrl || (isMainnet ? DEFAULT_MAINNET_RPC : DEFAULT_TESTNET_RPC);
     this.contractId =
-      config.contractId || (isTestnet ? DEFAULT_TESTNET_CONTRACT : DEFAULT_MAINNET_CONTRACT);
+      config.contractId || DEFAULT_TESTNET_CONTRACT;
     this.timeoutMs = config.timeoutMs || 5000;
   }
 
@@ -133,11 +132,10 @@ export class UnameResolver {
     }
     const chainId = resolveChainId(chain);
 
-    // Query Mainnet and Testnet RPCs
+    // Query configured RPC and Testnet fallback RPC
     const targets = [
       { rpc: this.nearRpcUrl, contract: this.contractId },
       { rpc: DEFAULT_TESTNET_RPC, contract: DEFAULT_TESTNET_CONTRACT },
-      { rpc: DEFAULT_MAINNET_RPC, contract: DEFAULT_MAINNET_CONTRACT },
     ];
 
     for (const target of targets) {

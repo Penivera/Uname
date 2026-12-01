@@ -25,7 +25,7 @@ Users can enter any `.uni` name (e.g. `peni.uni`, `alice.uni`) directly in the S
        ▼                             ▼
 ┌───────────────────────────┐ ┌────────────────────────────────────────┐
 │ Tier 1: Production API    │ │ Tier 2: Decentralized On-Chain Fallback │
-│ https://api.unamereg.xyz  │ │ uname-registry.near on NEAR Mainnet    │
+│ https://api.unamereg.xyz  │ │ unam-registry.testnet on NEAR Testnet  │
 │   (/v1/resolve endpoint)  │ │   (resolve_direct JSON-RPC query)      │
 └──────────────┬────────────┘ └───────────────────┬────────────────────┘
                │                                  │
@@ -47,8 +47,8 @@ Users can enter any `.uni` name (e.g. `peni.uni`, `alice.uni`) directly in the S
 ## Modified Files
 
 1. **`packages/frontend/src/services/UnameResolver.js`** *(New)*:
-   - Queries `https://api.unamereg.xyz/v1/resolve` for `chain: "near:mainnet"` (or `near:testnet`).
-   - Multi-tier fallback to staging API and direct NEAR JSON-RPC (`resolve_direct` view call on `uname-registry.near`).
+   - Queries `https://api.unamereg.xyz/v1/resolve` for `chain: "near:testnet"` (or `near:mainnet`).
+   - Multi-tier fallback to staging API and direct NEAR Testnet JSON-RPC (`resolve_direct` view call on `unam-registry.testnet`).
    - 60-second in-memory LRU cache to minimize network calls during typing.
 
 2. **`packages/frontend/src/utils/wallet.ts`**:

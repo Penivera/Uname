@@ -1,6 +1,6 @@
 # uname-resolver (Python SDK)
 
-Official Python SDK for resolving **Universal Name (.uni)** cross-chain domain names across EVM chains, Solana, Bitcoin, and NEAR (`uname-registry.near`).
+Official Python SDK for resolving **Universal Name (.uni)** cross-chain domain names across EVM chains, Solana, Bitcoin, and NEAR (`unam-registry.testnet`).
 
 Supports both synchronous (`UnameResolver`) and asynchronous (`AsyncUnameResolver`) usage.
 

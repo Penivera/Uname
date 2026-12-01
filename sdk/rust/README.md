@@ -2,7 +2,7 @@
 
 Official Rust SDK for resolving **Universal Name (`.uni`)** cross-chain domain names across EVM chains (Ethereum, Base, Arbitrum, Polygon, etc.), Solana, Bitcoin, and NEAR.
 
-Designed for high-performance wallet engines, crypto backend services, indexers, and Rust-based clients connecting directly to `uname-registry.near`.
+Designed for high-performance wallet engines, crypto backend services, indexers, and Rust-based clients connecting directly to `unam-registry.testnet`.
 
 ---
 
@@ -52,11 +52,11 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 ## Features
 
-- **Multi-Chain CAIP-2 Support**: Canonical resolution for `eip155:1`, `eip155:8453`, `solana:5eykt...`, `near:mainnet`, `bip122:000...`, with friendly aliases (`"ethereum"`, `"base"`, `"solana"`, etc.).
+- **Multi-Chain CAIP-2 Support**: Canonical resolution for `eip155:1`, `eip155:8453`, `solana:5eykt...`, `near:testnet`, `bip122:000...`, with friendly aliases (`"ethereum"`, `"base"`, `"solana"`, etc.).
 - **Automatic Multi-Tier Failover**:
   1. Primary API: `https://api.unamereg.xyz`
   2. Fallback API: `https://wip-near-615054f501a8.herokuapp.com`
-  3. Direct On-Chain RPC: Queries `uname-registry.near` on NEAR Mainnet directly via JSON-RPC.
+  3. Direct On-Chain RPC: Queries `unam-registry.testnet` on NEAR Testnet directly via JSON-RPC.
 - **Async & Non-Blocking**: Built with `reqwest` and `tokio`.
 - **Validation**: Full client-side `.uni` syntax and reserved names validation before making network requests.
 

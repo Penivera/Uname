@@ -19,8 +19,8 @@ The complete fork is located in its own directory:
 
 When a user sends NEAR or NEP-141 tokens in MyNearWallet:
 1. **Input Detection**: The receiver input field in `EnterReceiver.js` detects when an input ends in `.uni`.
-2. **Resolver Query**: `UnameResolver.js` queries `https://api.unamereg.xyz/v1/resolve` for `chain: "near:mainnet"`.
-3. **On-Chain Fallback**: If the API is unreachable, it queries `uname-registry.near` on NEAR Mainnet directly via JSON-RPC.
+2. **Resolver Query**: `UnameResolver.js` queries `https://api.unamereg.xyz/v1/resolve` for `chain: "near:testnet"`.
+3. **On-Chain Fallback**: If the API is unreachable, it queries `unam-registry.testnet` on NEAR Testnet directly via JSON-RPC.
 4. **Validation**: `wallet.checkAccountAvailable()` validates the resolved account on NEAR.
 5. **UI Confirmation**: A green `✓ Verified Universal Name (.uni) Domain` badge appears under the input.
 6. **Execution**: The funds are transferred directly to the resolved NEAR account.

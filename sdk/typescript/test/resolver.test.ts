@@ -6,7 +6,7 @@ describe("@uname/resolver-sdk (TypeScript)", () => {
   const resolver = new UnameResolver({
     apiUrl: "https://api.unamereg.xyz",
     fallbackUrl: "https://wip-near-615054f501a8.herokuapp.com",
-    network: "mainnet",
+    network: "testnet",
   });
 
   describe("Name Normalization", () => {
@@ -41,7 +41,7 @@ describe("@uname/resolver-sdk (TypeScript)", () => {
       assert.equal(resolveChainId("polygon"), "eip155:137");
       assert.equal(resolveChainId("arbitrum"), "eip155:42161");
       assert.equal(resolveChainId("solana"), "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d");
-      assert.equal(resolveChainId("near"), "near:mainnet");
+      assert.equal(resolveChainId("near"), "near:testnet");
       assert.equal(resolveChainId("btc"), "bip122:000000000019d6689c085ae165831e93");
     });
   });

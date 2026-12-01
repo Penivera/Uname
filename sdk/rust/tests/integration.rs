@@ -44,7 +44,7 @@ fn test_chain_id_resolution() {
         resolve_chain_id("solana"),
         "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d"
     );
-    assert_eq!(resolve_chain_id("near"), "near:mainnet");
+    assert_eq!(resolve_chain_id("near"), "near:testnet");
     assert_eq!(
         resolve_chain_id("bitcoin"),
         "bip122:000000000019d6689c085ae165831e93"
@@ -81,8 +81,8 @@ async fn test_resolver_init_and_invalid_resolution() {
     let resolver = UnameResolver::new(
         Some("https://api.unamereg.xyz".into()),
         Some("https://wip-near-615054f501a8.herokuapp.com".into()),
-        Some("https://rpc.mainnet.fastnear.com".into()),
-        Some("uname-registry.near".into()),
+        Some("https://test.rpc.fastnear.com".into()),
+        Some("unam-registry.testnet".into()),
     );
 
     // Verify alias UnamResolver works identically

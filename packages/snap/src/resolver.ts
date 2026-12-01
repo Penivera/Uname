@@ -1,6 +1,6 @@
 /**
  * Resolution client for UNAM (.uni) names.
- * Supports primary API, staging/testnet fallback, and decentralized NEAR RPC fallback (Mainnet + Testnet).
+ * Supports primary API, staging/testnet fallback, and decentralized NEAR Testnet RPC fallback.
  */
 
 export interface SnapResolveOptions {
@@ -19,9 +19,7 @@ export interface SnapResolutionResult {
 
 const DEFAULT_PRIMARY_API = "https://api.unamereg.xyz";
 const DEFAULT_FALLBACK_API = "https://wip-near-615054f501a8.herokuapp.com";
-const DEFAULT_MAINNET_RPC = "https://rpc.mainnet.fastnear.com";
 const DEFAULT_TESTNET_RPC = "https://test.rpc.fastnear.com";
-const MAINNET_CONTRACT_ID = "uname-registry.near";
 const TESTNET_CONTRACT_ID = "unam-registry.testnet";
 const DEFAULT_TIMEOUT_MS = 4000;
 
@@ -121,13 +119,13 @@ export async function resolveUniName(
     }
   }
 
-  // 2. Direct On-Chain NEAR RPC Fallback (Queries Mainnet then Testnet)
-  const rpcTargets = options.contractId && options.nearRpcUrl
-    ? [{ rpc: options.nearRpcUrl, contract: options.contractId }]
-    : [
-        { rpc: DEFAULT_MAINNET_RPC, contract: MAINNET_CONTRACT_ID },
-        { rpc: DEFAULT_TESTNET_RPC, contract: TESTNET_CONTRACT_ID },
-      ];
+  // 2. Direct On-Chain NEAR Testnet RPC Fallback
+  const rpcTargets = [
+    {
+      rpc: options.nearRpcUrl || DEFAULT_TESTNET_RPC,
+      contract: options.contractId || TESTNET_CONTRACT_ID,
+    },
+  ];
 
   for (const target of rpcTargets) {
     const record = await queryNearRpc(

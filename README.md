@@ -12,14 +12,10 @@ Universal Name is a chain-agnostic domain name protocol and multichain settlemen
 
 | Network / Component | Target / Address | Status | Explorer / Live Link |
 | :--- | :--- | :--- | :--- |
-| **NEAR Mainnet Contract** | `uname-registry.near` | Live on Mainnet | [NEAR Explorer](https://explorer.near.org/accounts/uname-registry.near) |
-| **Production Resolver API** | `https://api.unamereg.xyz` | Live on Production | [Health / Status](https://api.unamereg.xyz/v1/checkout/pricing?name=peni.uni) |
-| **Mainnet Relayer** | `uname-registry.near` | Active | Self-relaying with NEP-141 callback abstraction |
-| **Mainnet Admin** | `bernarditoro.near` | Active | Multisig / governance key |
-| **Mainnet Primary Settlement Token** | Native USDC (`17208628f84f5d6ad33f0da3bbbeb27ffcb398eac501a31bd6ad2011e36133a1`) | Live | Verified in contract state |
-| **Mainnet Secondary Accepted Tokens** | Tether USD (`usdt.tether-token.near`) | Live | Verified in contract state |
 | **NEAR Testnet Contract** | `unam-registry.testnet` | Live on Testnet | [NEAR Testnet Explorer](https://explorer.testnet.near.org/accounts/unam-registry.testnet) |
+| **Testnet Relayer** | `unam-registry.testnet` | Active | Self-relaying with NEP-141 callback abstraction |
 | **Testnet Primary Settlement Token** | Testnet USDC (`3e2210e1184b45b64c8a434c0a7e7b23cc04ea7eb7a6c3c32520d03d4afcb8af`) | Live | Testnet configuration |
+| **Resolver API** | `https://api.unamereg.xyz` | External Deployment | [Health / Status](https://api.unamereg.xyz/v1/checkout/pricing?name=peni.uni) |
 
 ---
 
@@ -49,7 +45,7 @@ Universal Name is a chain-agnostic domain name protocol and multichain settlemen
 
 ## 1. Smart Contract (`contracts/registry`)
 
-The Universal Name Registry contract on NEAR (`uname-registry.near`) manages domain ownership, multichain address connections with cryptographic proof of control, and receive policies.
+The Universal Name Registry contract on NEAR Testnet (`unam-registry.testnet`) manages domain ownership, multichain address connections with cryptographic proof of control, and receive policies.
 
 ### Key Capabilities
 - **Length-Tiered Pricing**:
@@ -146,7 +142,7 @@ pnpm build:embed
 The official **`@uname/snap`** package enables native `.uni` domain resolution directly inside MetaMask for all EVM networks without requiring users to download a custom wallet build.
 
 ### How It Works
-MetaMask invokes the Snap's `onNameLookup` hook whenever a user types a `.uni` address into the Send or recipient field. The Snap queries `https://api.unamereg.xyz` with automatic failover to NEAR Mainnet JSON-RPC (`uname-registry.near`).
+MetaMask invokes the Snap's `onNameLookup` hook whenever a user types a `.uni` address into the Send or recipient field. The Snap queries `https://api.unamereg.xyz` with automatic failover to NEAR Testnet JSON-RPC (`unam-registry.testnet`).
 
 ```javascript
 // One-click installation from any dApp:

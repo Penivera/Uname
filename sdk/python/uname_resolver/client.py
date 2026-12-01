@@ -12,7 +12,6 @@ DEFAULT_MAINNET_API = "https://api.unamereg.xyz"
 DEFAULT_FALLBACK_API = "https://wip-near-615054f501a8.herokuapp.com"
 DEFAULT_MAINNET_RPC = "https://rpc.mainnet.fastnear.com"
 DEFAULT_TESTNET_RPC = "https://test.rpc.fastnear.com"
-DEFAULT_MAINNET_CONTRACT = "uname-registry.near"
 DEFAULT_TESTNET_CONTRACT = "unam-registry.testnet"
 
 
@@ -27,7 +26,7 @@ class AsyncUnameResolver:
         fallback_url: str = DEFAULT_FALLBACK_API,
         near_rpc_url: Optional[str] = None,
         contract_id: Optional[str] = None,
-        is_testnet: bool = False,
+        is_testnet: bool = True,
         timeout_sec: float = 5.0,
     ):
         self.api_url = api_url
@@ -35,9 +34,7 @@ class AsyncUnameResolver:
         self.near_rpc_url = near_rpc_url or (
             DEFAULT_TESTNET_RPC if is_testnet else DEFAULT_MAINNET_RPC
         )
-        self.contract_id = contract_id or (
-            DEFAULT_TESTNET_CONTRACT if is_testnet else DEFAULT_MAINNET_CONTRACT
-        )
+        self.contract_id = contract_id or DEFAULT_TESTNET_CONTRACT
         self.timeout_sec = timeout_sec
 
     def normalize_name(self, raw: str) -> str:
@@ -106,7 +103,6 @@ class AsyncUnameResolver:
         targets = [
             (self.near_rpc_url, self.contract_id),
             (DEFAULT_TESTNET_RPC, DEFAULT_TESTNET_CONTRACT),
-            (DEFAULT_MAINNET_RPC, DEFAULT_MAINNET_CONTRACT),
         ]
 
         for rpc, contract in targets:

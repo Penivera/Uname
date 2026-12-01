@@ -19,7 +19,7 @@ export const CHAIN_ALIASES: Record<string, string> = {
   avax: "eip155:43114",
   solana: "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d",
   sol: "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d",
-  near: "near:mainnet",
+  near: "near:testnet",
   bitcoin: "bip122:000000000019d6689c085ae165831e93",
   btc: "bip122:000000000019d6689c085ae165831e93",
 };

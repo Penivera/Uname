@@ -1,6 +1,6 @@
 # Universal Name (`.uni`) SDKs & Wallet Integration
 
-Universal Name (`.uni`) is a chain-agnostic domain name protocol powered by a high-performance registry contract on NEAR (`uname-registry.near`), offering instant human-readable addresses across EVM chains (Ethereum, Base, Arbitrum, Optimism, Polygon, BSC, Avalanche), Solana, Bitcoin, and NEAR.
+Universal Name (`.uni`) is a chain-agnostic domain name protocol powered by a high-performance registry contract on NEAR (`unam-registry.testnet`), offering instant human-readable addresses across EVM chains (Ethereum, Base, Arbitrum, Optimism, Polygon, BSC, Avalanche), Solana, Bitcoin, and NEAR.
 
 This directory contains the official client SDKs for integrating `.uni` domain resolution into wallets, dApps, bots, and backend services.
 
@@ -36,7 +36,7 @@ All SDKs implement a battle-tested **3-Tier Multi-Network Failover Strategy** en
                │ (if unavailable or offline)
                ▼
 ┌──────────────────────────────┐
-│  Tier 3: Decentralized RPC   │ ──> NEAR Mainnet JSON-RPC (`uname-registry.near`)
+│  Tier 3: Decentralized RPC   │ ──> NEAR Testnet JSON-RPC (`unam-registry.testnet`)
 └──────────────────────────────┘     `resolve_direct` via FastNEAR / official RPC
 ```
 

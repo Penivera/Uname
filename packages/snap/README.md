@@ -32,8 +32,9 @@ MetaMask Snaps support the `endowment:name-lookup` permission. This allows third
        ▼                     ▼                     ▼
 ┌──────────────┐      ┌──────────────┐      ┌──────────────┐
 │  Tier 1 API  │      │ Fallback API │      │ NEAR RPC     │
-│  api.        │ ───> │ Heroku       │ ───> │ uname-       │
-│  unamereg.xyz│      │ Staging      │      │ registry.near│
+│  api.        │ ───> │ Heroku       │ ───> │ unam-        │
+│  unamereg.xyz│      │ Staging      │      │ registry.    │
+│              │      │              │      │ testnet      │
 └──────────────┘      └──────────────┘      └──────────────┘
                              │
                              ▼
@@ -123,7 +124,7 @@ npx tsx packages/snap/test/snap.test.ts
 The test suite validates:
 - Real-time resolution via primary API (`https://api.unamereg.xyz`)
 - Fallback resolution via staging endpoint
-- Decentralized direct on-chain JSON-RPC queries to `uname-registry.near` on NEAR Mainnet
+- Decentralized direct on-chain JSON-RPC queries to `unam-registry.testnet` on NEAR Testnet
 - Case normalization (`PENI.UNI` -> `peni.uni`)
 - Null handling for non-existent domains and malformed inputs
 
@@ -202,6 +203,6 @@ The Snap manifest is located at [`snap.manifest.json`](./snap.manifest.json):
 
 ## 5. Security & Trust Model
 
-- **Decentralized Fallback**: If centralized APIs are ever down or unresponsive, `@uname/snap` directly queries `uname-registry.near` on NEAR Mainnet via JSON-RPC.
+- **Decentralized Fallback**: If centralized APIs are ever down or unresponsive, `@uname/snap` directly queries `unam-registry.testnet` on NEAR Testnet via JSON-RPC.
 - **Cryptographic Verification**: Resolution responses include generation counters and Ed25519 signatures issued by the registry relayer.
 - **Strict Sandboxing**: The Snap runs in MetaMask's isolated SES (Secure ECMAScript) sandbox and has access only to network calls for resolution. It has no access to user private keys, seed phrases, or wallet accounts.

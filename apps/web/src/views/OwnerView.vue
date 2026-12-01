@@ -51,7 +51,7 @@ const targetNearAccount = ref("");
 const nameCheck = computed(() => (newName.value ? normalizeName(newName.value, settings.suffix) : null));
 
 const payChains = ref<CheckoutChain[]>([]);
-const payChain = ref("near:mainnet");
+const payChain = ref(isMainnet.value ? "near:mainnet" : "near:testnet");
 const payToken = ref("USDC");
 const payTokens = computed(() => payChains.value.find((c) => c.chainId === payChain.value)?.tokens ?? []);
 const checkout = ref<CheckoutSession | null>(null);
@@ -411,7 +411,7 @@ onMounted(async () => {
     changeDelayMs.value = delay;
     tokens.value = tks;
     payChains.value = chns.length ? chns : [
-      { chainId: "near:mainnet", chainName: "NEAR Protocol", tokens: [{ symbol: "USDC" }, { symbol: "USDT" }] },
+      { chainId: isMainnet.value ? "near:mainnet" : "near:testnet", chainName: "NEAR Protocol", tokens: [{ symbol: "USDC" }, { symbol: "USDT" }] },
       { chainId: "eip155:8453", chainName: "Base", tokens: [{ symbol: "USDC" }] },
       { chainId: "eip155:42161", chainName: "Arbitrum", tokens: [{ symbol: "USDC" }, { symbol: "USDT" }] },
       { chainId: "eip155:1", chainName: "Ethereum", tokens: [{ symbol: "USDC" }, { symbol: "USDT" }] },

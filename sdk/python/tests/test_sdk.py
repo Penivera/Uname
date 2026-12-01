@@ -7,7 +7,7 @@ def test_chain_aliases():
     assert resolve_chain_id("base") == "eip155:8453"
     assert resolve_chain_id(42161) == "eip155:42161"
     assert resolve_chain_id("solana") == "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d"
-    assert resolve_chain_id("near") == "near:mainnet"
+    assert resolve_chain_id("near") == "near:testnet"
 
 
 def test_name_normalization():

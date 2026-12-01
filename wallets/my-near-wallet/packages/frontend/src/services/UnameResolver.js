@@ -1,14 +1,12 @@
 /**
  * Universal Name (.uni) Domain Resolver Service for MyNearWallet
  * Resolves .uni domains to native NEAR accounts via api.unamereg.xyz,
- * with automatic fallback to NEAR Mainnet on-chain JSON-RPC.
+ * with automatic fallback to NEAR Testnet on-chain JSON-RPC.
  */
 
 const PRIMARY_API = 'https://api.unamereg.xyz';
 const FALLBACK_API = 'https://wip-near-615054f501a8.herokuapp.com';
-const MAINNET_RPC = 'https://rpc.mainnet.fastnear.com';
 const TESTNET_RPC = 'https://test.rpc.fastnear.com';
-const MAINNET_CONTRACT = 'uname-registry.near';
 const TESTNET_CONTRACT = 'unam-registry.testnet';
 
 const cache = new Map();
@@ -30,7 +28,7 @@ export function normalizeUname(raw) {
  * @param {string} networkId - 'mainnet' or 'testnet'
  * @returns {Promise<{ accountId: string, domain: string, mode: string } | null>}
  */
-export async function resolveUname(domain, networkId = 'mainnet') {
+export async function resolveUname(domain, networkId = 'testnet') {
     if (!isUnameDomain(domain)) {
         return null;
     }
@@ -78,8 +76,8 @@ export async function resolveUname(domain, networkId = 'mainnet') {
 
     // 2. Direct On-Chain JSON-RPC Fallback
     try {
-        const rpc = networkId === 'mainnet' ? MAINNET_RPC : TESTNET_RPC;
-        const contract = networkId === 'mainnet' ? MAINNET_CONTRACT : TESTNET_CONTRACT;
+        const rpc = TESTNET_RPC;
+        const contract = TESTNET_CONTRACT;
 
         const argsBase64 = btoa(JSON.stringify({ name: cleanDomain, chain: chainKey }));
         const payload = {

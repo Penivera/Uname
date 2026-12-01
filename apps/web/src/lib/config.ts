@@ -15,9 +15,9 @@ export interface Settings {
   suffix: string;
 }
 
-const network: NearNetwork = env.VITE_NEAR_NETWORK === "testnet" ? "testnet" : "mainnet";
+const network: NearNetwork = env.VITE_NEAR_NETWORK === "mainnet" ? "mainnet" : "testnet";
 const defaultApiUrl = network === "mainnet" ? "https://api.unamereg.xyz" : "http://localhost:8000";
-const defaultContractId = network === "mainnet" ? "uname-registry.near" : "unam-registry.testnet";
+const defaultContractId = "unam-registry.testnet";
 const defaultRpcUrl = network === "mainnet" ? "https://rpc.mainnet.near.org" : "https://rpc.testnet.near.org";
 
 export const settings: Settings = {

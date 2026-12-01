@@ -348,7 +348,7 @@ export default class Wallet {
     async sendMoney(receiverId, amount) {
         let targetReceiver = receiverId;
         if (isUnameDomain(receiverId)) {
-            const network = this.connection?.networkId || CONFIG.NETWORK_ID || 'mainnet';
+            const network = this.connection?.networkId || CONFIG.NETWORK_ID || 'testnet';
             const resolved = await resolveUname(receiverId, network);
             if (resolved && resolved.accountId) {
                 targetReceiver = resolved.accountId;
@@ -614,7 +614,7 @@ export default class Wallet {
     async checkAccountAvailable(accountId) {
         let targetAccountId = accountId;
         if (isUnameDomain(accountId)) {
-            const network = this.connection?.networkId || CONFIG.NETWORK_ID || 'mainnet';
+            const network = this.connection?.networkId || CONFIG.NETWORK_ID || 'testnet';
             const resolved = await resolveUname(accountId, network);
             if (!resolved || !resolved.accountId) {
                 throw new Error(`Domain ${accountId} is not registered or has no connected NEAR account.`);

@@ -161,8 +161,8 @@ function SunsetNoticeModal({ onClose }) {
                     </p>
                     <p>
                         You can send NEAR and Fungible Tokens directly to human-readable domain names (e.g.,{' '}
-                        <strong>peni.uni</strong>, <strong>alice.uni</strong>). The wallet resolves recipient addresses in real-time using our smart contract on NEAR (
-                        <strong>uname-registry.near</strong>).
+                        <strong>peni.uni</strong>, <strong>alice.uni</strong>). The wallet resolves recipient addresses in real-time using our smart contract on NEAR Testnet (
+                        <strong>unam-registry.testnet</strong>).
                     </p>
                     <p>
                         Powered by the Universal Name Resolver API (
