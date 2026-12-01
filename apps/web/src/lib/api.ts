@@ -32,7 +32,7 @@ async function request(path: string, init?: RequestInit): Promise<{ status: numb
   try {
     res = await fetch(settings.apiUrl + path, init);
   } catch {
-    throw new Error(`Cannot reach the resolver at ${settings.apiUrl}. Is resolver-py running?`);
+    throw new Error(`Cannot reach the resolver at ${settings.apiUrl}. Check the resolver is running and VITE_API_URL is right.`);
   }
   return { status: res.status, body: await res.json().catch(() => null) };
 }
@@ -120,6 +120,12 @@ export interface CheckoutSession {
   chain?: string;
   chainName: string;
   token: string;
+  /**
+   * How the payment reaches the contract. "INTENT_ROUTED_CHECKOUT" means the
+   * deposit address came from a live NEAR Intents 1Click quote. Any other value
+   * on a non-NEAR chain means a locally derived address nothing collects from.
+   */
+  settlementType?: string;
   tokenContract?: string;
   tokenDecimals?: number;
   isStable?: boolean;
